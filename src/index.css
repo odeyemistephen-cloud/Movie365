@@ -1,0 +1,28 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+
+/* light & dark mood */
+/* .dark {
+    @apply bg-gray-900 text-white;
+}
+
+.dark input {
+    @apply bg-gray-800 text-white;
+}
+
+.dark textarea {
+    @apply bg-gray-800 text-white;
+}
+
+.light {
+    @apply bg-gray-100 text-black;
+}
+
+.light input {
+    @apply bg-gray-200 text-black;
+}
+
+.light textarea {
+    @apply bg-gray-200 text-black;
+} */
