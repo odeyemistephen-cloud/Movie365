@@ -22,6 +22,8 @@ npm run build
 
 The GitHub Actions workflow in `.github/workflows/deploy.yml` configures Pages,
 builds, and publishes the app when changes are pushed to `master`.
+To deploy manually, run **Deploy to GitHub Pages** from the repository’s
+Actions tab.
 
 After the workflow completes, the demo is available at
 https://odeyemistephen-cloud.github.io/Movie365/.
