@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Movie365</title>
+    <script>
+      const appBase = "/Movie365";
+      const route = window.location.pathname.startsWith(appBase)
+        ? window.location.pathname.slice(appBase.length)
+        : "/";
+      const redirect = `${route}${window.location.search}${window.location.hash}`;
+      window.location.replace(
+        `${appBase}/?redirect=${encodeURIComponent(redirect.startsWith("/") ? redirect : `/${redirect}`)}`,
+      );
+    </script>
+  </head>
+  <body></body>
+</html>

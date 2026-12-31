@@ -1,26 +1,27 @@
-import { createContext, useCallback, useEffect, useState } from "react";
+import { useCallback, useState } from "react";
 import { fetchPopularMovies, searchMovie } from "../Services/api";
+import { MovieContext } from "./MovieContextValue";
 
-export const MovieContext = createContext();
-
-export const MovieProvider = ({ children }) => {
+function MovieProvider({ children }) {
   const [movies, setMovies] = useState([]);
   const [query, setQuery] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
 
   const loadPopularMovies = useCallback(async (page = 1) => {
-    try {
-      setLoading(true);
+    setLoading(true);
+    setError("");
 
+    try {
       const data = await fetchPopularMovies(page);
 
       setMovies(data.results);
       setCurrentPage(page);
-      setTotalPages(data.total_pages);
-    } catch (error) {
-      console.error(error);
+      setTotalPages(Math.min(data.total_pages, 500));
+    } catch {
+      setError("Unable to load movies. Please try again.");
     } finally {
       setLoading(false);
     }
@@ -32,16 +33,17 @@ export const MovieProvider = ({ children }) => {
         return loadPopularMovies(page);
       }
 
-      try {
-        setLoading(true);
+      setLoading(true);
+      setError("");
 
+      try {
         const data = await searchMovie(query, page);
 
         setMovies(data.results);
         setCurrentPage(page);
-        setTotalPages(Math.min(data.total_pages, 500));setTotalPages(data.total_pages);
-      } catch (error) {
-        console.error(error);
+        setTotalPages(Math.min(data.total_pages, 500));
+      } catch {
+        setError("Unable to search movies. Please try again.");
       } finally {
         setLoading(false);
       }
@@ -49,27 +51,23 @@ export const MovieProvider = ({ children }) => {
     [query, loadPopularMovies]
   );
 
-  useEffect(() => {
-    handleSearch(1);
-  }, [handleSearch]);
-
   const changePage = useCallback(
-  (page) => {
-    if (page < 1 || page > totalPages) return;
+    (page) => {
+      if (page < 1 || page > totalPages) return;
 
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth",
-    });
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth",
+      });
 
-    if (query.trim()) {
-      handleSearch(page);
-    } else {
-      loadPopularMovies(page);
-    }
-  },
-  [query, handleSearch, loadPopularMovies, totalPages]
-);
+      if (query.trim()) {
+        handleSearch(page);
+      } else {
+        loadPopularMovies(page);
+      }
+    },
+    [query, handleSearch, loadPopularMovies, totalPages]
+  );
 
   return (
     <MovieContext.Provider
@@ -79,6 +77,7 @@ export const MovieProvider = ({ children }) => {
         query,
         setQuery,
         handleSearch,
+        error,
         loadPopularMovies,
         currentPage,
         totalPages,
@@ -88,4 +87,6 @@ export const MovieProvider = ({ children }) => {
       {children}
     </MovieContext.Provider>
   );
-};
+}
+
+export default MovieProvider;

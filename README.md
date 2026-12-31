@@ -1,16 +1,32 @@
-# React + Vite
+# Movie365
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Movie365 is a movie discovery app built with React, Vite, Tailwind CSS, and The
+Movie Database (TMDb) API. Browse popular movies, search titles, view details,
+watch available trailers, and find similar movies.
 
-Currently, two official plugins are available:
+## Run locally
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```sh
+npm install
+npm run dev
+```
 
-## React Compiler
+## Validate
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```sh
+npm run lint
+npm run build
+```
 
-## Expanding the ESLint configuration
+## Deploy to GitHub Pages
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+The GitHub Actions workflow in `.github/workflows/deploy.yml` builds and
+publishes the app when changes are pushed to `master`. In the repository
+settings, set **Pages → Build and deployment → Source** to **GitHub Actions**.
+
+After the workflow completes, the demo is available at
+https://odeyemistephen-cloud.github.io/Movie365/.
+
+Movie data and images are provided by
+[TMDb](https://www.themoviedb.org/). Movie365 is not endorsed or certified by
+TMDb.

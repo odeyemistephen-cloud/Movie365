@@ -1,4 +1,3 @@
-import {useState} from "react";
 import { RiStarFill } from "@remixicon/react";
 import {BASE_IMAGE_URL, POSTER_SIZE, UNAVAILABLE, } from "../Services/config";
 import { Link } from "react-router-dom";

@@ -78,7 +78,7 @@ function MovieDetails() {
           {/* Details */}
           <div className="flex-1">
 
-            <h1 className="text-4xl font-bold text-white md:text-gray-900 dark:text-white">
+            <h1 className="text-4xl font-bold text-gray-900 dark:text-white">
               {movie.title}
 
               {movie.release_date && (

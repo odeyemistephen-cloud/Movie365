@@ -1,24 +1,26 @@
-import { createContext, useState, useEffect } from "react";
-export const ThemeContext = createContext();
+import { useState, useEffect } from "react";
+import { ThemeContext } from "./ThemeContextValue";
 
-export const ThemeProvider = ({ children }) => {
+function ThemeProvider({ children }) {
   const [theme, setTheme] = useState("light");
 
   const toggleTheme = () => {
     setTheme((curr) => (curr === "light" ? "dark" : "light"));
-  }
-    useEffect(() => {
-    if (theme === "dark") { 
+  };
+
+  useEffect(() => {
+    if (theme === "dark") {
       document.documentElement.classList.add("dark");
     } else {
       document.documentElement.classList.remove("dark");
     }
-  },[theme]);
+  }, [theme]);
+
   return (
     <ThemeContext.Provider value={{ theme, toggleTheme }}>
       {children}
     </ThemeContext.Provider>
   );
-};
+}
 
-// export default ThemeContext;
+export default ThemeProvider;

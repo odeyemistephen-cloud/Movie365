@@ -6,18 +6,19 @@ function Pagination({ currentPage, totalPages, changePage }) {
       <button
         onClick={() => changePage(currentPage - 1)}
         disabled={currentPage === 1}
-        className="px-4 py-2 rounded-md disabled:background-gray-300 disabled:text-gray-500 transition-colors active:bg-red-500 hover:bg-red-600"
+        className="rounded-md px-4 py-2 transition-colors hover:bg-red-600 active:bg-red-500 disabled:cursor-not-allowed disabled:bg-gray-300 disabled:text-gray-500 dark:disabled:bg-gray-700"
       >
         Previous
       </button>
 
-      <span className="text-gray-700">Page {currentPage} 
+      <span className="text-gray-700 dark:text-gray-300">
+        Page {currentPage} of {totalPages}
       </span>
 
       <button
         onClick={() => changePage(currentPage + 1)}
         disabled={currentPage === totalPages}
-        className="px-4 py-2 rounded-md disabled:background-gray-300 disabled:text-gray-500 transition-colors active:bg-red-500 hover:bg-red-600"
+        className="rounded-md px-4 py-2 transition-colors hover:bg-red-600 active:bg-red-500 disabled:cursor-not-allowed disabled:bg-gray-300 disabled:text-gray-500 dark:disabled:bg-gray-700"
       >
         Next
       </button>
