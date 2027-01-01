@@ -1,33 +1,59 @@
 # Movie365
 
-Movie365 is a movie discovery app built with React, Vite, Tailwind CSS, and The
-Movie Database (TMDb) API. Browse popular movies, search titles, view details,
-watch available trailers, and find similar movies.
+Movie discovery application built with React, Vite, and Tailwind CSS. Browse popular titles, search by name, open movie details, and explore available trailers and similar films using data from TMDb.
 
-## Run locally
+**Live demo:** [movie365-psi.vercel.app](https://movie365-psi.vercel.app/)  
+**Repository:** [odeyemistephen-cloud/Movie365](https://github.com/odeyemistephen-cloud/Movie365)
+
+## Screenshot
+
+![Movie365 live homepage with movie search and popular titles](movie365-home.jpg)
+
+> The current deployed interface displays the MovieTube brand.
+
+## Features
+
+- Browse popular movies with paginated results.
+- Search the catalogue by title.
+- Open movie detail pages with release year, overview, poster, and backdrop.
+- Watch a YouTube trailer when one is available.
+- Discover similar movies from a detail page.
+- Use the responsive interface and light/dark theme toggle.
+
+## Technologies
+
+- React and React Router
+- Vite
+- Tailwind CSS
+- The Movie Database (TMDb) API
+- Remix Icon React
+
+## Run Locally
+
+You need Node.js and npm installed.
 
 ```sh
+git clone https://github.com/odeyemistephen-cloud/Movie365.git
+cd Movie365
 npm install
 npm run dev
 ```
 
-## Validate
+Open the local URL printed by Vite in your terminal.
+
+## Validation
 
 ```sh
 npm run lint
 npm run build
 ```
 
-## Deploy to GitHub Pages
+## Deployment
 
-The GitHub Actions workflow in `.github/workflows/deploy.yml` configures Pages,
-builds, and publishes the app when changes are pushed to `master`.
-To deploy manually, run **Deploy to GitHub Pages** from the repository’s
-Actions tab.
+The current live demo is hosted on Vercel: [movie365-psi.vercel.app](https://movie365-psi.vercel.app/).
 
-After the workflow completes, the demo is available at
-https://odeyemistephen-cloud.github.io/Movie365/.
+A GitHub Actions workflow for GitHub Pages is included in `.github/workflows/deploy.yml`.
 
-Movie data and images are provided by
-[TMDb](https://www.themoviedb.org/). Movie365 is not endorsed or certified by
-TMDb.
+## Data Attribution
+
+Movie metadata and images are provided by [TMDb](https://www.themoviedb.org/). Movie365 is not endorsed or certified by TMDb.
